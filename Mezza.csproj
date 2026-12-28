@@ -5,7 +5,16 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
 	<PublishAot>true</PublishAot>
+	<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Resources\SchuelerSuperHyperXPDXPlus.ttf" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\SchuelerSuperHyperXPDXPlus.ttf" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Native.Minhook" Version="0.0.1" />
@@ -13,11 +22,9 @@
     <PackageReference Include="NativeDllMain" Version="1.0.0" />
   </ItemGroup>
 
-  <ItemGroup>
+	<ItemGroup>
     <Folder Include="Source\Sdk\Minecraft\" />
-    <Folder Include="Source\Render\" />
     <Folder Include="Source\Sdk\Render\" />
-    <Folder Include="Source\Utilites\" />
   </ItemGroup>
 
 </Project>
