@@ -31,18 +31,18 @@ public static class Fonts
         stream.Dispose();
 
         nint atlas = ImFontAtlas.Create();
-        main = AddFont(atlas, data, 16f);
-        logo = AddFont(atlas, data, 22f);
+        main = AddFont(atlas, data);
+        logo = AddFont(atlas, data);
         ImGui.RegisterFontAtlas(atlas);
 
         if (main == 0)
             Log.Error("font load failed");
     }
 
-    private static nint AddFont(nint atlas, byte[] data, float size)
+    private static nint AddFont(nint atlas, byte[] data)
     {
         nint buffer = ImGui.MemAlloc((nuint)data.Length);
         Marshal.Copy(data, 0, buffer, data.Length);
-        return ImFontAtlas.AddFontFromMemoryTTF(atlas, buffer, data.Length, size, 0, ImFontAtlas.GetGlyphRangesCyrillic(atlas));
+        return ImFontAtlas.AddFontFromMemoryTTF(atlas, buffer, data.Length, 0f, 0, ImFontAtlas.GetGlyphRangesCyrillic(atlas));
     }
 }

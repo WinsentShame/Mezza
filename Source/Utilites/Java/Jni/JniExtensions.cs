@@ -6,7 +6,7 @@ namespace Mezza
     {
             public static string? JStringToString(this ref JniEnv env, JString* jstring)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 if (jstring == null)
                     return null;
@@ -27,7 +27,7 @@ namespace Mezza
 
         public static int GetJavaVM(this ref JniEnv env, JavaVM** vm)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetJavaVM(envPtr, vm);
             }
@@ -35,7 +35,7 @@ namespace Mezza
 
         public static void GetStringRegion(this ref JniEnv env, JString* str, int start, int len, ushort* buf)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->GetStringRegion(envPtr, str, start, len, buf);
             }
@@ -43,7 +43,7 @@ namespace Mezza
 
         public static void GetStringUTFRegion(this ref JniEnv env, JString* str, int start, int len, byte* buf)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->GetStringUTFRegion(envPtr, str, start, len, buf);
             }
@@ -51,7 +51,7 @@ namespace Mezza
 
         public static void* GetPrimitiveArrayCritical(this ref JniEnv env, JArray* array, byte* isCopy)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetPrimitiveArrayCritical(envPtr, array, isCopy);
             }
@@ -59,7 +59,7 @@ namespace Mezza
 
         public static void ReleasePrimitiveArrayCritical(this ref JniEnv env, JArray* array, void* carray, int mode)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->ReleasePrimitiveArrayCritical(envPtr, array, carray, mode);
             }
@@ -67,7 +67,7 @@ namespace Mezza
 
         public static ushort* GetStringCritical(this ref JniEnv env, JString* str, byte* isCopy)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetStringCritical(envPtr, str, isCopy);
             }
@@ -75,7 +75,7 @@ namespace Mezza
 
         public static void ReleaseStringCritical(this ref JniEnv env, JString* str, ushort* chars)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->ReleaseStringCritical(envPtr, str, chars);
             }
@@ -83,7 +83,7 @@ namespace Mezza
 
         public static JWeak* NewWeakGlobalRef(this ref JniEnv env, JObject* obj)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->NewWeakGlobalRef(envPtr, obj);
             }
@@ -91,7 +91,7 @@ namespace Mezza
 
         public static void DeleteWeakGlobalRef(this ref JniEnv env, JWeak* obj)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->DeleteWeakGlobalRef(envPtr, obj);
             }
@@ -99,7 +99,7 @@ namespace Mezza
 
         public static bool ExceptionCheck(this ref JniEnv env)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->ExceptionCheck(envPtr) != 0;
             }
@@ -107,7 +107,7 @@ namespace Mezza
 
         public static JObject* NewDirectByteBuffer(this ref JniEnv env, void* address, long capacity)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->NewDirectByteBuffer(envPtr, address, capacity);
             }
@@ -115,7 +115,7 @@ namespace Mezza
 
         public static void* GetDirectBufferAddress(this ref JniEnv env, JObject* buf)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetDirectBufferAddress(envPtr, buf);
             }
@@ -123,7 +123,7 @@ namespace Mezza
 
         public static long GetDirectBufferCapacity(this ref JniEnv env, JObject* buf)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetDirectBufferCapacity(envPtr, buf);
             }
@@ -131,7 +131,7 @@ namespace Mezza
 
         public static JObjectRefType GetObjectRefType(this ref JniEnv env, JObject* obj)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetObjectRefType(envPtr, obj);
             }
@@ -139,7 +139,7 @@ namespace Mezza
 
         public static JObject* GetModule(this ref JniEnv env, JClass* klass)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetModule(envPtr, klass);
             }
@@ -147,7 +147,7 @@ namespace Mezza
 
         public static bool IsVirtualThread(this ref JniEnv env, JObject* thread)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->IsVirtualThread(envPtr, thread) != 0;
             }
@@ -155,7 +155,7 @@ namespace Mezza
 
         public static JFieldID* GetStaticFieldID(this ref JniEnv env, JClass* klass, string name, string sig)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             fixed (byte* nPtr = JniHelper.GetUtf8Bytes(name))
             fixed (byte* sPtr = JniHelper.GetUtf8Bytes(sig))
             {
@@ -165,7 +165,7 @@ namespace Mezza
 
         public static JObject* GetStaticObjectField(this ref JniEnv env, JClass* klass, JFieldID* fieldID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetStaticObjectField(envPtr, klass, fieldID);
             }
@@ -173,7 +173,7 @@ namespace Mezza
 
         public static bool GetStaticBooleanField(this ref JniEnv env, JClass* klass, JFieldID* fieldID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetStaticBooleanField(envPtr, klass, fieldID) != 0;
             }
@@ -181,7 +181,7 @@ namespace Mezza
 
         public static sbyte GetStaticByteField(this ref JniEnv env, JClass* klass, JFieldID* fieldID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetStaticByteField(envPtr, klass, fieldID);
             }
@@ -189,7 +189,7 @@ namespace Mezza
 
         public static ushort GetStaticCharField(this ref JniEnv env, JClass* klass, JFieldID* fieldID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetStaticCharField(envPtr, klass, fieldID);
             }
@@ -197,7 +197,7 @@ namespace Mezza
 
         public static short GetStaticShortField(this ref JniEnv env, JClass* klass, JFieldID* fieldID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetStaticShortField(envPtr, klass, fieldID);
             }
@@ -205,7 +205,7 @@ namespace Mezza
 
         public static int GetStaticIntField(this ref JniEnv env, JClass* klass, JFieldID* fieldID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetStaticIntField(envPtr, klass, fieldID);
             }
@@ -213,7 +213,7 @@ namespace Mezza
 
         public static long GetStaticLongField(this ref JniEnv env, JClass* klass, JFieldID* fieldID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetStaticLongField(envPtr, klass, fieldID);
             }
@@ -221,7 +221,7 @@ namespace Mezza
 
         public static float GetStaticFloatField(this ref JniEnv env, JClass* klass, JFieldID* fieldID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetStaticFloatField(envPtr, klass, fieldID);
             }
@@ -229,7 +229,7 @@ namespace Mezza
 
         public static double GetStaticDoubleField(this ref JniEnv env, JClass* klass, JFieldID* fieldID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetStaticDoubleField(envPtr, klass, fieldID);
             }
@@ -237,7 +237,7 @@ namespace Mezza
 
         public static void SetStaticObjectField(this ref JniEnv env, JClass* klass, JFieldID* fieldID, JObject* value)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetStaticObjectField(envPtr, klass, fieldID, value);
             }
@@ -245,7 +245,7 @@ namespace Mezza
 
         public static void SetStaticBooleanField(this ref JniEnv env, JClass* klass, JFieldID* fieldID, bool value)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetStaticBooleanField(envPtr, klass, fieldID, value ? (byte)1 : (byte)0);
             }
@@ -253,7 +253,7 @@ namespace Mezza
 
         public static void SetStaticByteField(this ref JniEnv env, JClass* klass, JFieldID* fieldID, sbyte value)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetStaticByteField(envPtr, klass, fieldID, value);
             }
@@ -261,7 +261,7 @@ namespace Mezza
 
         public static void SetStaticCharField(this ref JniEnv env, JClass* klass, JFieldID* fieldID, ushort value)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetStaticCharField(envPtr, klass, fieldID, value);
             }
@@ -269,7 +269,7 @@ namespace Mezza
 
         public static void SetStaticShortField(this ref JniEnv env, JClass* klass, JFieldID* fieldID, short value)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetStaticShortField(envPtr, klass, fieldID, value);
             }
@@ -277,7 +277,7 @@ namespace Mezza
 
         public static void SetStaticIntField(this ref JniEnv env, JClass* klass, JFieldID* fieldID, int value)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetStaticIntField(envPtr, klass, fieldID, value);
             }
@@ -285,7 +285,7 @@ namespace Mezza
 
         public static void SetStaticLongField(this ref JniEnv env, JClass* klass, JFieldID* fieldID, long value)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetStaticLongField(envPtr, klass, fieldID, value);
             }
@@ -293,7 +293,7 @@ namespace Mezza
 
         public static void SetStaticFloatField(this ref JniEnv env, JClass* klass, JFieldID* fieldID, float value)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetStaticFloatField(envPtr, klass, fieldID, value);
             }
@@ -301,7 +301,7 @@ namespace Mezza
 
         public static void SetStaticDoubleField(this ref JniEnv env, JClass* klass, JFieldID* fieldID, double value)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetStaticDoubleField(envPtr, klass, fieldID, value);
             }
@@ -309,7 +309,7 @@ namespace Mezza
 
         public static JFieldID* GetFieldID(this ref JniEnv env, JClass* klass, string name, string sig)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             fixed (byte* nPtr = JniHelper.GetUtf8Bytes(name))
             fixed (byte* sPtr = JniHelper.GetUtf8Bytes(sig))
             {
@@ -319,7 +319,7 @@ namespace Mezza
 
         public static JObject* GetObjectField(this ref JniEnv env, JObject* obj, JFieldID* fieldID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetObjectField(envPtr, obj, fieldID);
             }
@@ -327,7 +327,7 @@ namespace Mezza
 
         public static bool GetBooleanField(this ref JniEnv env, JObject* obj, JFieldID* fieldID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetBooleanField(envPtr, obj, fieldID) != 0;
             }
@@ -335,7 +335,7 @@ namespace Mezza
 
         public static sbyte GetByteField(this ref JniEnv env, JObject* obj, JFieldID* fieldID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetByteField(envPtr, obj, fieldID);
             }
@@ -343,7 +343,7 @@ namespace Mezza
 
         public static ushort GetCharField(this ref JniEnv env, JObject* obj, JFieldID* fieldID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetCharField(envPtr, obj, fieldID);
             }
@@ -351,7 +351,7 @@ namespace Mezza
 
         public static short GetShortField(this ref JniEnv env, JObject* obj, JFieldID* fieldID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetShortField(envPtr, obj, fieldID);
             }
@@ -359,7 +359,7 @@ namespace Mezza
 
         public static int GetIntField(this ref JniEnv env, JObject* obj, JFieldID* fieldID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetIntField(envPtr, obj, fieldID);
             }
@@ -367,7 +367,7 @@ namespace Mezza
 
         public static long GetLongField(this ref JniEnv env, JObject* obj, JFieldID* fieldID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetLongField(envPtr, obj, fieldID);
             }
@@ -375,7 +375,7 @@ namespace Mezza
 
         public static float GetFloatField(this ref JniEnv env, JObject* obj, JFieldID* fieldID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetFloatField(envPtr, obj, fieldID);
             }
@@ -383,7 +383,7 @@ namespace Mezza
 
         public static double GetDoubleField(this ref JniEnv env, JObject* obj, JFieldID* fieldID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetDoubleField(envPtr, obj, fieldID);
             }
@@ -391,7 +391,7 @@ namespace Mezza
 
         public static void SetObjectField(this ref JniEnv env, JObject* obj, JFieldID* fieldID, JObject* value)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetObjectField(envPtr, obj, fieldID, value);
             }
@@ -399,7 +399,7 @@ namespace Mezza
 
         public static void SetBooleanField(this ref JniEnv env, JObject* obj, JFieldID* fieldID, bool value)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetBooleanField(envPtr, obj, fieldID, value ? (byte)1 : (byte)0);
             }
@@ -407,7 +407,7 @@ namespace Mezza
 
         public static void SetByteField(this ref JniEnv env, JObject* obj, JFieldID* fieldID, sbyte value)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetByteField(envPtr, obj, fieldID, value);
             }
@@ -415,7 +415,7 @@ namespace Mezza
 
         public static void SetCharField(this ref JniEnv env, JObject* obj, JFieldID* fieldID, ushort value)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetCharField(envPtr, obj, fieldID, value);
             }
@@ -423,7 +423,7 @@ namespace Mezza
 
         public static void SetShortField(this ref JniEnv env, JObject* obj, JFieldID* fieldID, short value)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetShortField(envPtr, obj, fieldID, value);
             }
@@ -431,7 +431,7 @@ namespace Mezza
 
         public static void SetIntField(this ref JniEnv env, JObject* obj, JFieldID* fieldID, int value)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetIntField(envPtr, obj, fieldID, value);
             }
@@ -439,7 +439,7 @@ namespace Mezza
 
         public static void SetLongField(this ref JniEnv env, JObject* obj, JFieldID* fieldID, long value)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetLongField(envPtr, obj, fieldID, value);
             }
@@ -447,7 +447,7 @@ namespace Mezza
 
         public static void SetFloatField(this ref JniEnv env, JObject* obj, JFieldID* fieldID, float value)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetFloatField(envPtr, obj, fieldID, value);
             }
@@ -455,7 +455,7 @@ namespace Mezza
 
         public static void SetDoubleField(this ref JniEnv env, JObject* obj, JFieldID* fieldID, double value)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetDoubleField(envPtr, obj, fieldID, value);
             }
@@ -463,7 +463,7 @@ namespace Mezza
 
         public static int GetVersion(this ref JniEnv env)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetVersion(envPtr);
             }
@@ -471,7 +471,7 @@ namespace Mezza
 
         public static JClass* DefineClass(this ref JniEnv env, byte* name, JObject* loader, sbyte* buf, int bufLen)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->DefineClass(envPtr, name, loader, buf, bufLen);
             }
@@ -479,7 +479,7 @@ namespace Mezza
 
         public static JClass* FindClass(this ref JniEnv env, byte* name)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->FindClass(envPtr, name);
             }
@@ -487,7 +487,7 @@ namespace Mezza
 
         public static JMethodID* FromReflectedMethod(this ref JniEnv env, JObject* method)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->FromReflectedMethod(envPtr, method);
             }
@@ -495,7 +495,7 @@ namespace Mezza
 
         public static JFieldID* FromReflectedField(this ref JniEnv env, JObject* field)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->FromReflectedField(envPtr, field);
             }
@@ -503,7 +503,7 @@ namespace Mezza
 
         public static JObject* ToReflectedMethod(this ref JniEnv env, JClass* klass, JMethodID* methodID, byte isStatic)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->ToReflectedMethod(envPtr, klass, methodID, isStatic);
             }
@@ -511,7 +511,7 @@ namespace Mezza
 
         public static JClass* GetSuperclass(this ref JniEnv env, JClass* klass)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetSuperclass(envPtr, klass);
             }
@@ -519,7 +519,7 @@ namespace Mezza
 
         public static bool IsAssignableFrom(this ref JniEnv env, JClass* klass1, JClass* klass2)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->IsAssignableFrom(envPtr, klass1, klass2) != 0;
             }
@@ -527,7 +527,7 @@ namespace Mezza
 
         public static JObject* ToReflectedField(this ref JniEnv env, JClass* klass, JFieldID* fieldID, byte isStatic)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->ToReflectedField(envPtr, klass, fieldID, isStatic);
             }
@@ -535,7 +535,7 @@ namespace Mezza
 
         public static int Throw(this ref JniEnv env, JThrowable* throwable)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->Throw(envPtr, throwable);
             }
@@ -543,7 +543,7 @@ namespace Mezza
 
         public static int ThrowNew(this ref JniEnv env, JClass* klass, byte* message)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->ThrowNew(envPtr, klass, message);
             }
@@ -551,7 +551,7 @@ namespace Mezza
 
         public static JThrowable* ExceptionOccurred(this ref JniEnv env)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->ExceptionOccurred(envPtr);
             }
@@ -559,7 +559,7 @@ namespace Mezza
 
         public static void ExceptionDescribe(this ref JniEnv env)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->ExceptionDescribe(envPtr);
             }
@@ -567,7 +567,7 @@ namespace Mezza
 
         public static void ExceptionClear(this ref JniEnv env)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->ExceptionClear(envPtr);
             }
@@ -575,7 +575,7 @@ namespace Mezza
 
         public static void FatalError(this ref JniEnv env, byte* msg)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->FatalError(envPtr, msg);
             }
@@ -583,7 +583,7 @@ namespace Mezza
 
         public static int PushLocalFrame(this ref JniEnv env, int capacity)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->PushLocalFrame(envPtr, capacity);
             }
@@ -591,7 +591,7 @@ namespace Mezza
 
         public static JObject* PopLocalFrame(this ref JniEnv env, JObject* result)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->PopLocalFrame(envPtr, result);
             }
@@ -599,7 +599,7 @@ namespace Mezza
 
         public static JObject* NewGlobalRef(this ref JniEnv env, JObject* obj)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->NewGlobalRef(envPtr, obj);
             }
@@ -607,7 +607,7 @@ namespace Mezza
 
         public static void DeleteGlobalRef(this ref JniEnv env, JObject* obj)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->DeleteGlobalRef(envPtr, obj);
             }
@@ -615,7 +615,7 @@ namespace Mezza
 
         public static void DeleteLocalRef(this ref JniEnv env, JObject* obj)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->DeleteLocalRef(envPtr, obj);
             }
@@ -623,7 +623,7 @@ namespace Mezza
 
         public static bool IsSameObject(this ref JniEnv env, JObject* obj1, JObject* obj2)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->IsSameObject(envPtr, obj1, obj2) != 0;
             }
@@ -631,7 +631,7 @@ namespace Mezza
 
         public static JObject* NewLocalRef(this ref JniEnv env, JObject* obj)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->NewLocalRef(envPtr, obj);
             }
@@ -639,7 +639,7 @@ namespace Mezza
 
         public static int EnsureLocalCapacity(this ref JniEnv env, int capacity)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->EnsureLocalCapacity(envPtr, capacity);
             }
@@ -647,7 +647,7 @@ namespace Mezza
 
         public static JObject* AllocObject(this ref JniEnv env, JClass* klass)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->AllocObject(envPtr, klass);
             }
@@ -655,7 +655,7 @@ namespace Mezza
 
         public static JObject* NewObject(this ref JniEnv env, JClass* klass, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->NewObject(envPtr, klass, methodID);
             }
@@ -663,7 +663,7 @@ namespace Mezza
 
         public static JObject* NewObjectA(this ref JniEnv env, JClass* klass, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->NewObjectA(envPtr, klass, methodID, args);
             }
@@ -671,7 +671,7 @@ namespace Mezza
 
         public static JClass* GetObjectClass(this ref JniEnv env, JObject* obj)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetObjectClass(envPtr, obj);
             }
@@ -679,7 +679,7 @@ namespace Mezza
 
         public static bool IsInstanceOf(this ref JniEnv env, JObject* obj, JClass* klass)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->IsInstanceOf(envPtr, obj, klass) != 0;
             }
@@ -689,15 +689,15 @@ namespace Mezza
         {
             fixed (byte* nP = JniHelper.GetUtf8Bytes(name))
             fixed (byte* sP = JniHelper.GetUtf8Bytes(sig))
-            fixed (JniEnv* envPtr = &env)
             {
+                JniEnv* envPtr = Jni.env;
                 return env.Functions->GetMethodID(envPtr, klass, nP, sP);
             }
         }
 
         public static JClass* FindClass(this ref JniEnv env, string className)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             fixed (byte* nameBytes = JniHelper.GetUtf8Bytes(className))
             {
                 return env.Functions->FindClass(envPtr, nameBytes);
@@ -706,7 +706,7 @@ namespace Mezza
 
         public static JClass* FindClassGlobalRef(this ref JniEnv env, string className)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             fixed (byte* nameBytes = JniHelper.GetUtf8Bytes(className))
             {
                 var localRef = env.Functions->FindClass(envPtr, nameBytes);
@@ -718,7 +718,7 @@ namespace Mezza
         }
         public static JMethodID* GetStaticMethodID(this ref JniEnv env, JClass* klass, string name, string sig)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             fixed (byte* nameBytes = JniHelper.GetUtf8Bytes(name))
             fixed (byte* sigBytes = JniHelper.GetUtf8Bytes(sig))
             {
@@ -728,7 +728,7 @@ namespace Mezza
 
         public static JObject* CallStaticObjectMethod(this ref JniEnv env, JClass* klass, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallStaticObjectMethod(envPtr, klass, methodID);
             }
@@ -736,7 +736,7 @@ namespace Mezza
 
         public static JObject* CallStaticObjectMethodA(this ref JniEnv env, JClass* klass, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallStaticObjectMethodA(envPtr, klass, methodID, args);
             }
@@ -744,7 +744,7 @@ namespace Mezza
 
         public static bool CallStaticBooleanMethod(this ref JniEnv env, JClass* klass, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallStaticBooleanMethod(envPtr, klass, methodID) != 0;
             }
@@ -752,7 +752,7 @@ namespace Mezza
 
         public static bool CallStaticBooleanMethodA(this ref JniEnv env, JClass* klass, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallStaticBooleanMethodA(envPtr, klass, methodID, args) != 0;
             }
@@ -760,7 +760,7 @@ namespace Mezza
 
         public static sbyte CallStaticByteMethod(this ref JniEnv env, JClass* klass, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallStaticByteMethod(envPtr, klass, methodID);
             }
@@ -768,7 +768,7 @@ namespace Mezza
 
         public static sbyte CallStaticByteMethodA(this ref JniEnv env, JClass* klass, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallStaticByteMethodA(envPtr, klass, methodID, args);
             }
@@ -776,7 +776,7 @@ namespace Mezza
 
         public static ushort CallStaticCharMethod(this ref JniEnv env, JClass* klass, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallStaticCharMethod(envPtr, klass, methodID);
             }
@@ -784,7 +784,7 @@ namespace Mezza
 
         public static ushort CallStaticCharMethodA(this ref JniEnv env, JClass* klass, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallStaticCharMethodA(envPtr, klass, methodID, args);
             }
@@ -792,7 +792,7 @@ namespace Mezza
 
         public static short CallStaticShortMethod(this ref JniEnv env, JClass* klass, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallStaticShortMethod(envPtr, klass, methodID);
             }
@@ -800,7 +800,7 @@ namespace Mezza
 
         public static short CallStaticShortMethodA(this ref JniEnv env, JClass* klass, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallStaticShortMethodA(envPtr, klass, methodID, args);
             }
@@ -808,7 +808,7 @@ namespace Mezza
 
         public static int CallStaticIntMethod(this ref JniEnv env, JClass* klass, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallStaticIntMethod(envPtr, klass, methodID);
             }
@@ -816,7 +816,7 @@ namespace Mezza
 
         public static int CallStaticIntMethodA(this ref JniEnv env, JClass* klass, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallStaticIntMethodA(envPtr, klass, methodID, args);
             }
@@ -824,7 +824,7 @@ namespace Mezza
 
         public static long CallStaticLongMethod(this ref JniEnv env, JClass* klass, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallStaticLongMethod(envPtr, klass, methodID);
             }
@@ -832,7 +832,7 @@ namespace Mezza
 
         public static long CallStaticLongMethodA(this ref JniEnv env, JClass* klass, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallStaticLongMethodA(envPtr, klass, methodID, args);
             }
@@ -840,7 +840,7 @@ namespace Mezza
 
         public static float CallStaticFloatMethod(this ref JniEnv env, JClass* klass, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallStaticFloatMethod(envPtr, klass, methodID);
             }
@@ -848,7 +848,7 @@ namespace Mezza
 
         public static float CallStaticFloatMethodA(this ref JniEnv env, JClass* klass, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallStaticFloatMethodA(envPtr, klass, methodID, args);
             }
@@ -856,7 +856,7 @@ namespace Mezza
 
         public static double CallStaticDoubleMethod(this ref JniEnv env, JClass* klass, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallStaticDoubleMethod(envPtr, klass, methodID);
             }
@@ -864,7 +864,7 @@ namespace Mezza
 
         public static double CallStaticDoubleMethodA(this ref JniEnv env, JClass* klass, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallStaticDoubleMethodA(envPtr, klass, methodID, args);
             }
@@ -872,7 +872,7 @@ namespace Mezza
 
         public static void CallStaticVoidMethod(this ref JniEnv env, JClass* klass, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->CallStaticVoidMethod(envPtr, klass, methodID);
             }
@@ -880,7 +880,7 @@ namespace Mezza
 
         public static void CallStaticVoidMethodA(this ref JniEnv env, JClass* klass, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->CallStaticVoidMethodA(envPtr, klass, methodID, args);
             }
@@ -888,7 +888,7 @@ namespace Mezza
 
         public static JObject* CallObjectMethod(this ref JniEnv env, JObject* obj, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallObjectMethod(envPtr, obj, methodID);
             }
@@ -896,7 +896,7 @@ namespace Mezza
 
         public static JObject* CallObjectMethodA(this ref JniEnv env, JObject* obj, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallObjectMethodA(envPtr, obj, methodID, args);
             }
@@ -904,7 +904,7 @@ namespace Mezza
 
         public static bool CallBooleanMethod(this ref JniEnv env, JObject* obj, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallBooleanMethod(envPtr, obj, methodID) != 0;
             }
@@ -912,7 +912,7 @@ namespace Mezza
 
         public static bool CallBooleanMethodA(this ref JniEnv env, JObject* obj, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallBooleanMethodA(envPtr, obj, methodID, args) != 0;
             }
@@ -920,7 +920,7 @@ namespace Mezza
 
         public static sbyte CallByteMethod(this ref JniEnv env, JObject* obj, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallByteMethod(envPtr, obj, methodID);
             }
@@ -928,7 +928,7 @@ namespace Mezza
 
         public static sbyte CallByteMethodA(this ref JniEnv env, JObject* obj, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallByteMethodA(envPtr, obj, methodID, args);
             }
@@ -936,7 +936,7 @@ namespace Mezza
 
         public static ushort CallCharMethod(this ref JniEnv env, JObject* obj, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallCharMethod(envPtr, obj, methodID);
             }
@@ -944,7 +944,7 @@ namespace Mezza
 
         public static ushort CallCharMethodA(this ref JniEnv env, JObject* obj, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallCharMethodA(envPtr, obj, methodID, args);
             }
@@ -952,7 +952,7 @@ namespace Mezza
 
         public static short CallShortMethod(this ref JniEnv env, JObject* obj, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallShortMethod(envPtr, obj, methodID);
             }
@@ -960,7 +960,7 @@ namespace Mezza
 
         public static short CallShortMethodA(this ref JniEnv env, JObject* obj, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallShortMethodA(envPtr, obj, methodID, args);
             }
@@ -968,7 +968,7 @@ namespace Mezza
 
         public static int CallIntMethod(this ref JniEnv env, JObject* obj, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallIntMethod(envPtr, obj, methodID);
             }
@@ -976,7 +976,7 @@ namespace Mezza
 
         public static int CallIntMethodA(this ref JniEnv env, JObject* obj, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallIntMethodA(envPtr, obj, methodID, args);
             }
@@ -984,7 +984,7 @@ namespace Mezza
 
         public static long CallLongMethod(this ref JniEnv env, JObject* obj, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallLongMethod(envPtr, obj, methodID);
             }
@@ -992,7 +992,7 @@ namespace Mezza
 
         public static long CallLongMethodA(this ref JniEnv env, JObject* obj, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallLongMethodA(envPtr, obj, methodID, args);
             }
@@ -1000,7 +1000,7 @@ namespace Mezza
 
         public static float CallFloatMethod(this ref JniEnv env, JObject* obj, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallFloatMethod(envPtr, obj, methodID);
             }
@@ -1008,7 +1008,7 @@ namespace Mezza
 
         public static float CallFloatMethodA(this ref JniEnv env, JObject* obj, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallFloatMethodA(envPtr, obj, methodID, args);
             }
@@ -1016,7 +1016,7 @@ namespace Mezza
 
         public static double CallDoubleMethod(this ref JniEnv env, JObject* obj, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallDoubleMethod(envPtr, obj, methodID);
             }
@@ -1024,7 +1024,7 @@ namespace Mezza
 
         public static double CallDoubleMethodA(this ref JniEnv env, JObject* obj, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallDoubleMethodA(envPtr, obj, methodID, args);
             }
@@ -1032,7 +1032,7 @@ namespace Mezza
 
         public static void CallVoidMethod(this ref JniEnv env, JObject* obj, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->CallVoidMethod(envPtr, obj, methodID);
             }
@@ -1040,7 +1040,7 @@ namespace Mezza
 
         public static void CallVoidMethodA(this ref JniEnv env, JObject* obj, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->CallVoidMethodA(envPtr, obj, methodID, args);
             }
@@ -1048,7 +1048,7 @@ namespace Mezza
 
         public static JObject* CallNonvirtualObjectMethod(this ref JniEnv env, JObject* obj, JClass* klass, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallNonvirtualObjectMethod(envPtr, obj, klass, methodID);
             }
@@ -1056,7 +1056,7 @@ namespace Mezza
 
         public static JObject* CallNonvirtualObjectMethodA(this ref JniEnv env, JObject* obj, JClass* klass, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallNonvirtualObjectMethodA(envPtr, obj, klass, methodID, args);
             }
@@ -1064,7 +1064,7 @@ namespace Mezza
 
         public static bool CallNonvirtualBooleanMethod(this ref JniEnv env, JObject* obj, JClass* klass, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallNonvirtualBooleanMethod(envPtr, obj, klass, methodID) != 0;
             }
@@ -1072,7 +1072,7 @@ namespace Mezza
 
         public static bool CallNonvirtualBooleanMethodA(this ref JniEnv env, JObject* obj, JClass* klass, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallNonvirtualBooleanMethodA(envPtr, obj, klass, methodID, args) != 0;
             }
@@ -1080,7 +1080,7 @@ namespace Mezza
 
         public static sbyte CallNonvirtualByteMethod(this ref JniEnv env, JObject* obj, JClass* klass, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallNonvirtualByteMethod(envPtr, obj, klass, methodID);
             }
@@ -1088,7 +1088,7 @@ namespace Mezza
 
         public static sbyte CallNonvirtualByteMethodA(this ref JniEnv env, JObject* obj, JClass* klass, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallNonvirtualByteMethodA(envPtr, obj, klass, methodID, args);
             }
@@ -1096,7 +1096,7 @@ namespace Mezza
 
         public static ushort CallNonvirtualCharMethod(this ref JniEnv env, JObject* obj, JClass* klass, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallNonvirtualCharMethod(envPtr, obj, klass, methodID);
             }
@@ -1104,7 +1104,7 @@ namespace Mezza
 
         public static ushort CallNonvirtualCharMethodA(this ref JniEnv env, JObject* obj, JClass* klass, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallNonvirtualCharMethodA(envPtr, obj, klass, methodID, args);
             }
@@ -1112,7 +1112,7 @@ namespace Mezza
 
         public static short CallNonvirtualShortMethod(this ref JniEnv env, JObject* obj, JClass* klass, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallNonvirtualShortMethod(envPtr, obj, klass, methodID);
             }
@@ -1120,7 +1120,7 @@ namespace Mezza
 
         public static short CallNonvirtualShortMethodA(this ref JniEnv env, JObject* obj, JClass* klass, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallNonvirtualShortMethodA(envPtr, obj, klass, methodID, args);
             }
@@ -1128,7 +1128,7 @@ namespace Mezza
 
         public static int CallNonvirtualIntMethod(this ref JniEnv env, JObject* obj, JClass* klass, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallNonvirtualIntMethod(envPtr, obj, klass, methodID);
             }
@@ -1136,7 +1136,7 @@ namespace Mezza
 
         public static int CallNonvirtualIntMethodA(this ref JniEnv env, JObject* obj, JClass* klass, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallNonvirtualIntMethodA(envPtr, obj, klass, methodID, args);
             }
@@ -1144,7 +1144,7 @@ namespace Mezza
 
         public static long CallNonvirtualLongMethod(this ref JniEnv env, JObject* obj, JClass* klass, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallNonvirtualLongMethod(envPtr, obj, klass, methodID);
             }
@@ -1152,7 +1152,7 @@ namespace Mezza
 
         public static long CallNonvirtualLongMethodA(this ref JniEnv env, JObject* obj, JClass* klass, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallNonvirtualLongMethodA(envPtr, obj, klass, methodID, args);
             }
@@ -1160,7 +1160,7 @@ namespace Mezza
 
         public static float CallNonvirtualFloatMethod(this ref JniEnv env, JObject* obj, JClass* klass, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallNonvirtualFloatMethod(envPtr, obj, klass, methodID);
             }
@@ -1168,7 +1168,7 @@ namespace Mezza
 
         public static float CallNonvirtualFloatMethodA(this ref JniEnv env, JObject* obj, JClass* klass, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallNonvirtualFloatMethodA(envPtr, obj, klass, methodID, args);
             }
@@ -1176,7 +1176,7 @@ namespace Mezza
 
         public static double CallNonvirtualDoubleMethod(this ref JniEnv env, JObject* obj, JClass* klass, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallNonvirtualDoubleMethod(envPtr, obj, klass, methodID);
             }
@@ -1184,7 +1184,7 @@ namespace Mezza
 
         public static double CallNonvirtualDoubleMethodA(this ref JniEnv env, JObject* obj, JClass* klass, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->CallNonvirtualDoubleMethodA(envPtr, obj, klass, methodID, args);
             }
@@ -1192,7 +1192,7 @@ namespace Mezza
 
         public static void CallNonvirtualVoidMethod(this ref JniEnv env, JObject* obj, JClass* klass, JMethodID* methodID)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->CallNonvirtualVoidMethod(envPtr, obj, klass, methodID);
             }
@@ -1200,7 +1200,7 @@ namespace Mezza
 
         public static void CallNonvirtualVoidMethodA(this ref JniEnv env, JObject* obj, JClass* klass, JMethodID* methodID, JValue* args)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->CallNonvirtualVoidMethodA(envPtr, obj, klass, methodID, args);
             }
@@ -1208,7 +1208,7 @@ namespace Mezza
 
         public static JString* NewString(this ref JniEnv env, ushort* unicode, int len)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->NewString(envPtr, unicode, len);
             }
@@ -1216,7 +1216,7 @@ namespace Mezza
 
         public static int GetStringLength(this ref JniEnv env, JString* str)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetStringLength(envPtr, str);
             }
@@ -1224,7 +1224,7 @@ namespace Mezza
 
         public static ushort* GetStringChars(this ref JniEnv env, JString* str, byte* isCopy)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetStringChars(envPtr, str, isCopy);
             }
@@ -1232,7 +1232,7 @@ namespace Mezza
 
         public static void ReleaseStringChars(this ref JniEnv env, JString* str, ushort* chars)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->ReleaseStringChars(envPtr, str, chars);
             }
@@ -1240,7 +1240,7 @@ namespace Mezza
 
         public static JString* NewStringUTF(this ref JniEnv env, string str)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             fixed (byte* utfChars = JniHelper.GetUtf8Bytes(str))
             {
                 return env.Functions->NewStringUTF(envPtr, utfChars);
@@ -1249,7 +1249,7 @@ namespace Mezza
 
         public static int GetStringUTFLength(this ref JniEnv env, JString* str)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetStringUTFLength(envPtr, str);
             }
@@ -1257,7 +1257,7 @@ namespace Mezza
 
         public static byte* GetStringUTFChars(this ref JniEnv env, JString* str, byte* isCopy)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetStringUTFChars(envPtr, str, isCopy);
             }
@@ -1265,7 +1265,7 @@ namespace Mezza
 
         public static void ReleaseStringUTFChars(this ref JniEnv env, JString* str, byte* chars)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->ReleaseStringUTFChars(envPtr, str, chars);
             }
@@ -1273,7 +1273,7 @@ namespace Mezza
 
         public static int GetArrayLength(this ref JniEnv env, JArray* array)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetArrayLength(envPtr, array);
             }
@@ -1281,7 +1281,7 @@ namespace Mezza
 
         public static JObjectArray* NewObjectArray(this ref JniEnv env, int length, JClass* elementClass, JObject* initialElement)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->NewObjectArray(envPtr, length, elementClass, initialElement);
             }
@@ -1289,7 +1289,7 @@ namespace Mezza
 
         public static JObject* GetObjectArrayElement(this ref JniEnv env, JObjectArray* array, int index)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetObjectArrayElement(envPtr, array, index);
             }
@@ -1297,7 +1297,7 @@ namespace Mezza
 
         public static void SetObjectArrayElement(this ref JniEnv env, JObjectArray* array, int index, JObject* value)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetObjectArrayElement(envPtr, array, index, value);
             }
@@ -1305,7 +1305,7 @@ namespace Mezza
 
         public static JBooleanArray* NewBooleanArray(this ref JniEnv env, int length)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->NewBooleanArray(envPtr, length);
             }
@@ -1313,7 +1313,7 @@ namespace Mezza
 
         public static JByteArray* NewByteArray(this ref JniEnv env, int length)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->NewByteArray(envPtr, length);
             }
@@ -1321,7 +1321,7 @@ namespace Mezza
 
         public static JCharArray* NewCharArray(this ref JniEnv env, int length)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->NewCharArray(envPtr, length);
             }
@@ -1329,7 +1329,7 @@ namespace Mezza
 
         public static JShortArray* NewShortArray(this ref JniEnv env, int length)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->NewShortArray(envPtr, length);
             }
@@ -1337,7 +1337,7 @@ namespace Mezza
 
         public static JIntArray* NewIntArray(this ref JniEnv env, int length)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->NewIntArray(envPtr, length);
             }
@@ -1345,7 +1345,7 @@ namespace Mezza
 
         public static JLongArray* NewLongArray(this ref JniEnv env, int length)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->NewLongArray(envPtr, length);
             }
@@ -1353,7 +1353,7 @@ namespace Mezza
 
         public static JFloatArray* NewFloatArray(this ref JniEnv env, int length)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->NewFloatArray(envPtr, length);
             }
@@ -1361,7 +1361,7 @@ namespace Mezza
 
         public static JDoubleArray* NewDoubleArray(this ref JniEnv env, int length)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->NewDoubleArray(envPtr, length);
             }
@@ -1369,7 +1369,7 @@ namespace Mezza
 
         public static byte* GetBooleanArrayElements(this ref JniEnv env, JBooleanArray* array, byte* isCopy)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetBooleanArrayElements(envPtr, array, isCopy);
             }
@@ -1377,7 +1377,7 @@ namespace Mezza
 
         public static sbyte* GetByteArrayElements(this ref JniEnv env, JByteArray* array, byte* isCopy)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetByteArrayElements(envPtr, array, isCopy);
             }
@@ -1385,7 +1385,7 @@ namespace Mezza
 
         public static ushort* GetCharArrayElements(this ref JniEnv env, JCharArray* array, byte* isCopy)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetCharArrayElements(envPtr, array, isCopy);
             }
@@ -1393,7 +1393,7 @@ namespace Mezza
 
         public static short* GetShortArrayElements(this ref JniEnv env, JShortArray* array, byte* isCopy)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetShortArrayElements(envPtr, array, isCopy);
             }
@@ -1401,7 +1401,7 @@ namespace Mezza
 
         public static int* GetIntArrayElements(this ref JniEnv env, JIntArray* array, byte* isCopy)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetIntArrayElements(envPtr, array, isCopy);
             }
@@ -1409,7 +1409,7 @@ namespace Mezza
 
         public static long* GetLongArrayElements(this ref JniEnv env, JLongArray* array, byte* isCopy)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetLongArrayElements(envPtr, array, isCopy);
             }
@@ -1417,7 +1417,7 @@ namespace Mezza
 
         public static float* GetFloatArrayElements(this ref JniEnv env, JFloatArray* array, byte* isCopy)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetFloatArrayElements(envPtr, array, isCopy);
             }
@@ -1425,7 +1425,7 @@ namespace Mezza
 
         public static double* GetDoubleArrayElements(this ref JniEnv env, JDoubleArray* array, byte* isCopy)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetDoubleArrayElements(envPtr, array, isCopy);
             }
@@ -1433,7 +1433,7 @@ namespace Mezza
 
         public static void ReleaseBooleanArrayElements(this ref JniEnv env, JBooleanArray* array, byte* elems, int mode)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->ReleaseBooleanArrayElements(envPtr, array, elems, mode);
             }
@@ -1441,7 +1441,7 @@ namespace Mezza
 
         public static void ReleaseByteArrayElements(this ref JniEnv env, JByteArray* array, sbyte* elems, int mode)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->ReleaseByteArrayElements(envPtr, array, elems, mode);
             }
@@ -1449,7 +1449,7 @@ namespace Mezza
 
         public static void ReleaseCharArrayElements(this ref JniEnv env, JCharArray* array, ushort* elems, int mode)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->ReleaseCharArrayElements(envPtr, array, elems, mode);
             }
@@ -1457,7 +1457,7 @@ namespace Mezza
 
         public static void ReleaseShortArrayElements(this ref JniEnv env, JShortArray* array, short* elems, int mode)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->ReleaseShortArrayElements(envPtr, array, elems, mode);
             }
@@ -1465,7 +1465,7 @@ namespace Mezza
 
         public static void ReleaseIntArrayElements(this ref JniEnv env, JIntArray* array, int* elems, int mode)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->ReleaseIntArrayElements(envPtr, array, elems, mode);
             }
@@ -1473,7 +1473,7 @@ namespace Mezza
 
         public static void ReleaseLongArrayElements(this ref JniEnv env, JLongArray* array, long* elems, int mode)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->ReleaseLongArrayElements(envPtr, array, elems, mode);
             }
@@ -1481,7 +1481,7 @@ namespace Mezza
 
         public static void ReleaseFloatArrayElements(this ref JniEnv env, JFloatArray* array, float* elems, int mode)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->ReleaseFloatArrayElements(envPtr, array, elems, mode);
             }
@@ -1489,7 +1489,7 @@ namespace Mezza
 
         public static void ReleaseDoubleArrayElements(this ref JniEnv env, JDoubleArray* array, double* elems, int mode)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->ReleaseDoubleArrayElements(envPtr, array, elems, mode);
             }
@@ -1497,7 +1497,7 @@ namespace Mezza
 
         public static void GetBooleanArrayRegion(this ref JniEnv env, JBooleanArray* array, int start, int length, byte* buf)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->GetBooleanArrayRegion(envPtr, array, start, length, buf);
             }
@@ -1505,7 +1505,7 @@ namespace Mezza
 
         public static void GetByteArrayRegion(this ref JniEnv env, JByteArray* array, int start, int length, sbyte* buf)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->GetByteArrayRegion(envPtr, array, start, length, buf);
             }
@@ -1513,7 +1513,7 @@ namespace Mezza
 
         public static void GetCharArrayRegion(this ref JniEnv env, JCharArray* array, int start, int length, ushort* buf)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->GetCharArrayRegion(envPtr, array, start, length, buf);
             }
@@ -1521,7 +1521,7 @@ namespace Mezza
 
         public static void GetShortArrayRegion(this ref JniEnv env, JShortArray* array, int start, int length, short* buf)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->GetShortArrayRegion(envPtr, array, start, length, buf);
             }
@@ -1529,7 +1529,7 @@ namespace Mezza
 
         public static void GetIntArrayRegion(this ref JniEnv env, JIntArray* array, int start, int length, int* buf)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->GetIntArrayRegion(envPtr, array, start, length, buf);
             }
@@ -1537,7 +1537,7 @@ namespace Mezza
 
         public static void GetLongArrayRegion(this ref JniEnv env, JLongArray* array, int start, int length, long* buf)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->GetLongArrayRegion(envPtr, array, start, length, buf);
             }
@@ -1545,7 +1545,7 @@ namespace Mezza
 
         public static void GetFloatArrayRegion(this ref JniEnv env, JFloatArray* array, int start, int length, float* buf)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->GetFloatArrayRegion(envPtr, array, start, length, buf);
             }
@@ -1553,7 +1553,7 @@ namespace Mezza
 
         public static void GetDoubleArrayRegion(this ref JniEnv env, JDoubleArray* array, int start, int length, double* buf)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->GetDoubleArrayRegion(envPtr, array, start, length, buf);
             }
@@ -1561,7 +1561,7 @@ namespace Mezza
 
         public static void SetBooleanArrayRegion(this ref JniEnv env, JBooleanArray* array, int start, int length, byte* buf)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetBooleanArrayRegion(envPtr, array, start, length, buf);
             }
@@ -1569,14 +1569,14 @@ namespace Mezza
 
         public static void SetByteArrayRegion(this ref JniEnv env, JByteArray* array, int start, int length, sbyte* buf)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetByteArrayRegion(envPtr, array, start, length, buf);
             }
         }
         public static void SetCharArrayRegion(this ref JniEnv env, JCharArray* array, int start, int length, ushort* buf)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetCharArrayRegion(envPtr, array, start, length, buf);
             }
@@ -1584,7 +1584,7 @@ namespace Mezza
 
         public static void SetShortArrayRegion(this ref JniEnv env, JShortArray* array, int start, int length, short* buf)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetShortArrayRegion(envPtr, array, start, length, buf);
             }
@@ -1592,7 +1592,7 @@ namespace Mezza
 
         public static void SetIntArrayRegion(this ref JniEnv env, JIntArray* array, int start, int length, int* buf)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetIntArrayRegion(envPtr, array, start, length, buf);
             }
@@ -1600,7 +1600,7 @@ namespace Mezza
 
         public static void SetLongArrayRegion(this ref JniEnv env, JLongArray* array, int start, int length, long* buf)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetLongArrayRegion(envPtr, array, start, length, buf);
             }
@@ -1608,7 +1608,7 @@ namespace Mezza
 
         public static void SetFloatArrayRegion(this ref JniEnv env, JFloatArray* array, int start, int length, float* buf)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetFloatArrayRegion(envPtr, array, start, length, buf);
             }
@@ -1616,7 +1616,7 @@ namespace Mezza
 
         public static void SetDoubleArrayRegion(this ref JniEnv env, JDoubleArray* array, int start, int length, double* buf)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 env.Functions->SetDoubleArrayRegion(envPtr, array, start, length, buf);
             }
@@ -1624,7 +1624,7 @@ namespace Mezza
 
         public static JObject* ToReflectedMethod(this ref JniEnv env, JClass* klass, JMethodID* methodID, bool isStatic)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->ToReflectedMethod(envPtr, klass, methodID, isStatic ? (byte)1 : (byte)0);
             }
@@ -1632,7 +1632,7 @@ namespace Mezza
 
         public static JObject* ToReflectedField(this ref JniEnv env, JClass* klass, JFieldID* fieldID, bool isStatic)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->ToReflectedField(envPtr, klass, fieldID, isStatic ? (byte)1 : (byte)0);
             }
@@ -1640,7 +1640,7 @@ namespace Mezza
 
         public static JMethodID* GetMethodID(this ref JniEnv env, JClass* klass, byte* name, byte* sig)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->GetMethodID(envPtr, klass, name, sig);
             }
@@ -1648,7 +1648,7 @@ namespace Mezza
 
         public static int RegisterNatives(this ref JniEnv env, JClass* klass, JniNativeMethod* methods, int methodsCount)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->RegisterNatives(envPtr, klass, methods, methodsCount);
             }
@@ -1656,7 +1656,7 @@ namespace Mezza
 
         public static int UnregisterNatives(this ref JniEnv env, JClass* klass)
         {
-            fixed (JniEnv* envPtr = &env)
+            JniEnv* envPtr = Jni.env;
             {
                 return env.Functions->UnregisterNatives(envPtr, klass);
             }

@@ -2,7 +2,7 @@
 
 public static unsafe class Jni
 {
-    public static JniEnv* env;
+    [ThreadStatic] public static JniEnv* env;
     public static JavaVM* vm;
 
     public static bool Attach()

@@ -16,15 +16,14 @@
     <EmbeddedResource Include="Resources\SchuelerSuperHyperXPDXPlus.ttf" />
   </ItemGroup>
 
-  <ItemGroup>
+	<ItemGroup>
     <PackageReference Include="Native.Minhook" Version="0.0.1" />
     <PackageReference Include="Native.Overlay" Version="0.0.4.4" />
     <PackageReference Include="NativeDllMain" Version="1.0.0" />
   </ItemGroup>
 
 	<ItemGroup>
-    <Folder Include="Source\Sdk\Minecraft\" />
-    <Folder Include="Source\Sdk\Render\" />
+    <Folder Include="Source\SDK\Render\" />
   </ItemGroup>
 
 </Project>

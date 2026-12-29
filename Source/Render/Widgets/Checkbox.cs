@@ -28,16 +28,6 @@ public static class Checkbox
         ImGui.AddRectFilled(draw, box_min, box_max, WidgetStyle.Mix(WidgetStyle.panel, WidgetStyle.accent, anim), 2f);
         ImGui.AddRect(draw, box_min, box_max, WidgetStyle.Mix(WidgetStyle.text_mute, WidgetStyle.accent, hover_anim), 2f, 0, 1f);
 
-        if (anim > 0.05f)
-        {
-            float cx = (box_min.X + box_max.X) * 0.5f;
-            float cy = (box_min.Y + box_max.Y) * 0.5f;
-            uint tick = WidgetStyle.WithAlpha(WidgetStyle.background, anim);
-
-            ImGui.AddLine(draw, new Vector2(cx - 3.5f, cy), new Vector2(cx - 1f, cy + 2.5f), tick, 1.8f);
-            ImGui.AddLine(draw, new Vector2(cx - 1f, cy + 2.5f), new Vector2(cx + 3.5f, cy - 2.5f), tick, 1.8f);
-        }
-
         Vector2 text_size = ImGui.CalcTextSize(label, false, 0f);
         ImGui.AddText(draw, new Vector2(pos.X + box_size + 10f, pos.Y + (row_height - text_size.Y) * 0.5f), WidgetStyle.Mix(WidgetStyle.text_dim, WidgetStyle.text, anim), label);
 
