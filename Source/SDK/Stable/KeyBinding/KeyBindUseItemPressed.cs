@@ -1,18 +1,17 @@
-﻿using Mezza.GameSettings;
+﻿using Mezza;
+using Mezza.GameSettings;
 
-namespace Mezza.KeyBinding;
-
-public sealed unsafe class Pressed : MSDK
+public sealed unsafe class KeyBindUseItemPressed : MSDK
 {
-    private static readonly KeyBindSprint key_bind_sprint = new KeyBindSprint();
+    private static readonly KeyBindUseItem key_bind_use_item = new KeyBindUseItem();
 
-    public Pressed() : base("avb", "h", "Z")
+    public KeyBindUseItemPressed() : base("avb", "h", "Z")
     {
     }
 
     protected override bool ReadBoolean(ref JniEnv env)
     {
-        JObject* key_binding = key_bind_sprint.Current;
+        JObject* key_binding = key_bind_use_item.Current;
 
         if (key_binding == null)
             return false;
@@ -22,7 +21,7 @@ public sealed unsafe class Pressed : MSDK
 
     protected override void WriteBoolean(ref JniEnv env, bool value)
     {
-        JObject* key_binding = key_bind_sprint.Current;
+        JObject* key_binding = key_bind_use_item.Current;
 
         if (key_binding == null)
             return;

@@ -2,12 +2,14 @@
 
 public abstract class MezModule
 {
+    public int bind;
     public readonly string name;
     public readonly string category;
     public readonly string description;
 
     public bool enabled;
     public bool in_arraylist = true;
+    public bool bindable = true;
     public readonly List<MezSetting> settings = new();
 
     protected MezModule(string name, string category, string description = "")
@@ -37,9 +39,16 @@ public abstract class MezModule
 
         enabled = value;
 
+        for (int i = 0; i < settings.Count; i++)
+        {
+            if (settings[i] is CheckboxSetting checkbox && settings[i].name == "Enabled")
+                checkbox.value = value;
+        }
+
         if (enabled) OnEnable();
         else OnDisable();
     }
+
 
     public virtual void OnEnable() { }
     public virtual void OnDisable() { }

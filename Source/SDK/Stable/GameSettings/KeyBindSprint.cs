@@ -1,11 +1,9 @@
-﻿using Mezza.Minecraft;
-using MinecraftGameSettings = Mezza.Minecraft.GameSettings;
-
+﻿
 namespace Mezza.GameSettings;
 
 public sealed unsafe class KeyBindSprint : MSDK
 {
-    private static readonly MinecraftGameSettings game_settings = new MinecraftGameSettings();
+    private static readonly GameSettings game_settings = new GameSettings();
 
     public KeyBindSprint() : base("avh", "ae", "Lavb;")
     {

@@ -9,8 +9,10 @@ public static class ModuleManager
         modules.Add(new AutoSprint());
         modules.Add(new AutoClicker());
         modules.Add(new ArrayList());
-        modules.Add(new Scaffold());
+        modules.Add(new AimAssist());
         modules.Add(new Config());
+        modules.Add(new HitBoxes());
+        modules.Add(new Scaffold());
     }
 
     public static void Tick()

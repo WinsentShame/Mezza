@@ -274,5 +274,19 @@ public static class Menu
                 y += Trackbar.height;
             }
         }
+
+        if (module.bindable)
+        {
+            string bind_label = Binds.listening == module.name
+                ? "Bind: press key..."
+                : "Bind: " + (module.bind == 0 ? "none" : Binds.KeyName(module.bind));
+
+            if (Button.Draw("bind_" + module.name, bind_label, new Vector2(inner_x, y), width))
+                Binds.listening = module.name;
+
+            y += Button.height + 6f;
+        }
+
+
     }
 }

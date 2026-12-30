@@ -13,6 +13,7 @@ public sealed class Config : MezModule
     public Config() : base("Config", ModuleCategory.misc)
     {
         in_arraylist = false;
+        bindable = false;
 
         config_setting = new DropdownSetting("Config", 0, GetConfigs());
 
@@ -110,6 +111,8 @@ public sealed class Config : MezModule
                     else if (setting is DropdownSetting dropdown)
                         builder.Append(module.name).Append('.').Append(setting.name).Append('=').Append(dropdown.index.ToString(CultureInfo.InvariantCulture)).Append('\n');
                 }
+
+                builder.Append(module.name).Append(".Bind=").Append(module.bind.ToString(CultureInfo.InvariantCulture)).Append('\n');
             }
 
             File.WriteAllText(Path.Combine(config_dir, name + ".txt"), builder.ToString());
@@ -155,6 +158,14 @@ public sealed class Config : MezModule
                 MezModule? module = ModuleManager.Get(module_name);
                 if (module == null)
                     continue;
+
+                if (setting_name == "Bind")
+                {
+                    if (int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int bind_vk))
+                        module.bind = bind_vk;
+
+                    continue;
+                }
 
                 for (int j = 0; j < module.settings.Count; j++)
                 {

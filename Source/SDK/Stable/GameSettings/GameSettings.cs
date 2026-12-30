@@ -1,4 +1,6 @@
-﻿namespace Mezza.Minecraft;
+﻿using Mezza.Minecraft;
+
+namespace Mezza.GameSettings;
 
 public sealed unsafe class GameSettings : MSDK
 {

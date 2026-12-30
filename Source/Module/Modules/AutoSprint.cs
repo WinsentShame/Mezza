@@ -8,7 +8,7 @@ public sealed unsafe class AutoSprint : MezModule
 {
     private static readonly GetMinecraft get_minecraft = new GetMinecraft();
     private static readonly ThePlayer the_player = new ThePlayer();
-    private static readonly Pressed pressed = new Pressed();
+    private static readonly KeyBindSprintPressed pressed = new KeyBindSprintPressed();
     private static readonly IsSprinting is_sprinting = new IsSprinting();
     private static readonly SetSprinting set_sprinting = new SetSprinting();
 

@@ -46,6 +46,7 @@ public static unsafe class Entry
             Jni.Attach();
 
         ModuleManager.Tick();
+        Binds.Tick();
 
         bool insert = (Win32.GetAsyncKeyState(0x2D) & 0x8000) != 0;
 

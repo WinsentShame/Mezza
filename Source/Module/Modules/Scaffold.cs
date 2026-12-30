@@ -1,8 +1,8 @@
 ﻿using Mezza.Entity;
-using Mezza.EntityLivingBase;
 using Mezza.EntityPlayer;
+using Mezza.GameSettings;
+using Mezza.KeyBinding;
 using Mezza.Minecraft;
-using Mezza.PlayerControllerMP;
 using Mezza.Util;
 using Mezza.World;
 
@@ -10,205 +10,349 @@ namespace Mezza;
 
 public sealed unsafe class Scaffold : MezModule
 {
+    private const double eye_height = 1.62;
+
     private static readonly ThePlayer the_player = new ThePlayer();
     private static readonly TheWorld the_world = new TheWorld();
+    private static readonly IsAirBlock is_air_block = new IsAirBlock();
+    private static readonly GetHeldItem get_held_item = new GetHeldItem();
+    private static readonly RotationYaw rotation_yaw = new RotationYaw();
+    private static readonly RotationPitch rotation_pitch = new RotationPitch();
     private static readonly PosX pos_x = new PosX();
     private static readonly PosY pos_y = new PosY();
     private static readonly PosZ pos_z = new PosZ();
-    private static readonly EyeHeight eye_height = new EyeHeight();
-    private static readonly IsAirBlock is_air_block = new IsAirBlock();
-    private static readonly GetHeldItem get_held_item = new GetHeldItem();
-    private static readonly OnPlayerRightClick on_player_right_click = new OnPlayerRightClick();
-    private static readonly SwingItem swing_item = new SwingItem();
-
-    private static long last_place;
-    private static long last_log;
-
-    private static bool armed;
-    private static JObject* armed_hit;
-    private static JObject* armed_support;
-    private static JObject* armed_face;
+    private static readonly EntityWidth entity_width = new EntityWidth();
+    private static readonly OnGround on_ground = new OnGround();
+    private static readonly IsSneaking is_sneaking = new IsSneaking();
+    private static readonly KeyBindSneakPressed key_bind_sneak_pressed = new KeyBindSneakPressed();
+    private static readonly KeyBindUseItemPressed key_bind_use_item_pressed = new KeyBindUseItemPressed();
+    private static readonly RightClickDelayTimer right_click_delay_timer = new RightClickDelayTimer();
 
     public readonly CheckboxSetting enabled_setting;
+    public readonly CheckboxSetting auto_sneak_setting;
+    public readonly TrackbarSetting edge_setting;
+    public readonly TrackbarSetting pitch_check_setting;
+    public readonly TrackbarSetting release_time_setting;
+    public readonly TrackbarSetting place_delay_setting;
+
+    private static bool active;
+    private static bool sneak_phase;
+    private static long phase_time;
+    private static long last_target_time;
+    private static long last_log;
+    private static bool use_forced;
+    private static bool sneak_forced;
+    private static bool sneak_latched;
+    private static double last_move_x;
+    private static double last_move_z;
+    private static long last_move_time;
+    private static double last_dir_x;
+    private static double last_dir_z;
+    private static long last_pitch_ok_time;
 
     public Scaffold() : base("Scaffold", ModuleCategory.movement)
     {
         enabled_setting = new CheckboxSetting("Enabled");
+        auto_sneak_setting = new CheckboxSetting("Auto Sneak");
+        edge_setting = new TrackbarSetting("Edge", 0.05f, 0.01f, 0.30f, "0.00");
+        pitch_check_setting = new TrackbarSetting("Pitch Check", 30f, 0f, 90f, "0");
+        release_time_setting = new TrackbarSetting("Release Time", 50f, 0f, 300f, "0");
+        place_delay_setting = new TrackbarSetting("Place Delay", 100f, 0f, 500f, "0");
 
         AddSetting(enabled_setting);
-    }
-
-    public override void OnDisable()
-    {
-        SendQueueHook.active = false;
-        SendQueueHook.applied = false;
-        armed = false;
+        AddSetting(auto_sneak_setting);
+        AddSetting(edge_setting);
+        AddSetting(pitch_check_setting);
+        AddSetting(release_time_setting);
+        AddSetting(place_delay_setting);
     }
 
     public override void OnTick()
     {
         if (!enabled_setting.value)
+        {
+            Stop();
             return;
-
-        if (!SendQueueHook.Prepare())
-            return;
+        }
 
         if (Jni.env == null)
             return;
 
-        long now = Environment.TickCount64;
+        JObject* self = the_player.Current;
+        JObject* world = the_world.Current;
 
-        if (now - last_log > 1000)
+        if (self == null || world == null)
         {
-            last_log = now;
-            Log.Info($"sq calls={SendQueueHook.calls} repl={SendQueueHook.replaced} applied={SendQueueHook.applied} active={SendQueueHook.active} armed={armed}");
-        }
-
-        if (armed)
-        {
-            if (!SendQueueHook.applied)
-                return;
-
-            SendQueueHook.applied = false;
-            armed = false;
-
-            JObject* player = the_player.Current;
-            JObject* world = the_world.Current;
-            JObject* held = get_held_item.Current;
-
-            if (player != null && world != null && held != null && armed_support != null && armed_face != null && armed_hit != null)
-            {
-                if (on_player_right_click.Call(player, world, held, armed_support, armed_face, armed_hit))
-                {
-                    swing_item.Call();
-                    last_place = now;
-                }
-            }
-
+            Stop();
             return;
         }
 
-        if (now - last_place < 200)
-            return;
+        JObject* held = get_held_item.Current;
 
-        JObject* p = the_player.Current;
-        JObject* w = the_world.Current;
-
-        if (p == null || w == null)
-            return;
-
-        JObject* h = get_held_item.Current;
-
-        if (h == null)
-            return;
-
-        int px = (int)Math.Floor(pos_x.Double);
-        int py = (int)Math.Floor(pos_y.Double) - 1;
-        int pz = (int)Math.Floor(pos_z.Double);
-
-        for (int dy = 0; dy <= 1; dy++)
+        if (held == null)
         {
-            int y = py - dy;
+            Stop();
+            return;
+        }
 
-            bool center_air = false;
+        long now_ms = Environment.TickCount64;
 
-            JObject* center = BlockPos.New(px, y, pz);
+        float cur_yaw = rotation_yaw.Get(self);
+        float cur_pitch = rotation_pitch.Get(self);
 
-            if (center != null)
-                center_air = is_air_block.Check(center);
+        double eye_x = pos_x.Get(self);
+        double eye_y = pos_y.Get(self) + eye_height;
+        double eye_z = pos_z.Get(self);
 
-            if (TryPlace(p, w, h, px, y, pz))
+        double step_x = eye_x - last_move_x;
+        double step_z = eye_z - last_move_z;
+
+        if (Math.Abs(step_x) + Math.Abs(step_z) > 0.01)
+        {
+            last_move_time = now_ms;
+            last_dir_x = step_x;
+            last_dir_z = step_z;
+        }
+
+        last_move_x = eye_x;
+        last_move_z = eye_z;
+
+        double yaw_rad = cur_yaw * Math.PI / 180.0;
+        double look_dir_x = -Math.Sin(yaw_rad);
+        double look_dir_z = Math.Cos(yaw_rad);
+
+        bool moving_back = last_dir_x * look_dir_x + last_dir_z * look_dir_z <= 0.0;
+
+        JObject* block;
+        JObject* face;
+        int place_x;
+        int place_y;
+        int place_z;
+        double hit_x;
+        double hit_y;
+        double hit_z;
+
+        bool looking = FindLookedBlock(eye_x, eye_y, eye_z, cur_yaw, cur_pitch,
+            out block, out face, out place_x, out place_y, out place_z,
+            out hit_x, out hit_y, out hit_z);
+
+        if (looking && !IsUnderPlayer(self, place_x, place_y, place_z))
+            looking = false;
+
+        if (looking)
+            last_target_time = now_ms;
+
+        bool recent = looking || now_ms - last_target_time < 500;
+
+        bool pitch_ok = pitch_check_setting.value <= 0f || cur_pitch >= pitch_check_setting.value;
+
+        if (pitch_ok)
+            last_pitch_ok_time = now_ms;
+
+        bool pitch_hold = pitch_ok || now_ms - last_pitch_ok_time < 300;
+
+        if (now_ms - last_log > 50)
+        {
+            last_log = now_ms;
+            Log.Info($"sc og={on_ground.Get(self)} edge={IsOnEdge(self, edge_setting.value)} look={looking} recent={recent} pitch={cur_pitch:F1} pok={pitch_ok} ph={pitch_hold} sf={sneak_forced} snk={is_sneaking.Get(self)} act={active} sp={sneak_phase} mv={now_ms - last_move_time < 250} bk={moving_back} lt={sneak_latched}");
+        }
+
+        bool sneak_base = on_ground.Get(self) && IsOnEdge(self, edge_setting.value) && pitch_hold;
+
+        if (sneak_base && moving_back && (now_ms - last_move_time < 250 || active || sneak_phase || now_ms - last_target_time < 800))
+            sneak_latched = true;
+        else if (!sneak_base)
+            sneak_latched = false;
+
+        if (auto_sneak_setting.value)
+            ForceSneak(sneak_latched);
+        else
+        {
+            sneak_latched = false;
+            ForceSneak(false);
+        }
+
+        if (!recent || !pitch_ok)
+        {
+            ForceUse(false);
+            active = false;
+            sneak_phase = false;
+            return;
+        }
+
+        bool on_edge = on_ground.Get(self) && IsOnEdge(self, edge_setting.value);
+
+        if (!active)
+        {
+            if (!on_edge || !is_sneaking.Get(self))
                 return;
 
-            if (!center_air)
-                break;
+            active = true;
+            sneak_phase = false;
+            phase_time = now_ms;
+            return;
+        }
+
+        if (!sneak_phase)
+        {
+            if (now_ms - phase_time < release_time_setting.value)
+                return;
+
+            right_click_delay_timer.Set(0);
+            ForceUse(true);
+            sneak_phase = true;
+            phase_time = now_ms;
+        }
+        else
+        {
+            if (now_ms - phase_time < place_delay_setting.value)
+                return;
+
+            ForceUse(false);
+            sneak_phase = false;
+            active = false;
+            phase_time = now_ms;
         }
     }
 
-    private static bool TryPlace(JObject* player, JObject* world, JObject* held, int x, int y, int z)
+    private void Stop()
     {
-        if (Jni.env == null)
-            return false;
+        active = false;
+        sneak_phase = false;
+        sneak_latched = false;
+        ForceUse(false);
+        ForceSneak(false);
+    }
 
-        ref JniEnv env = ref *Jni.env;
+    private static void ForceUse(bool value)
+    {
+        if (use_forced == value)
+            return;
 
-        JObject* target = BlockPos.New(x, y, z);
+        use_forced = value;
+        key_bind_use_item_pressed.SetBoolean(value);
+    }
 
-        if (target == null)
-            return false;
+    private static void ForceSneak(bool value)
+    {
+        if (sneak_forced == value)
+            return;
 
-        if (!is_air_block.Check(target))
-            return false;
+        sneak_forced = value;
+        key_bind_sneak_pressed.SetBoolean(value);
+        Log.Info($"sc sneak_forced={value}");
+    }
 
-        JObjectArray* faces = EnumFacing.Values();
+    private static bool IsOnEdge(JObject* self, double half)
+    {
+        double x = pos_x.Get(self);
+        double z = pos_z.Get(self);
 
-        if (faces == null)
-            return false;
+        int by = (int)Math.Floor(pos_y.Get(self) - 0.1);
 
-        int face_count = env.GetArrayLength((JArray*)faces);
-
-        for (int i = 0; i < face_count; i++)
+        for (int i = 0; i < 4; i++)
         {
-            JObject* face = env.GetObjectArrayElement(faces, i);
+            int cx = (int)Math.Floor(x + ((i & 1) == 0 ? -half : half));
+            int cz = (int)Math.Floor(z + ((i & 2) == 0 ? -half : half));
 
-            if (face == null)
+            JObject* pos = BlockPos.New(cx, by, cz);
+
+            if (pos == null)
                 continue;
 
-            JObject* support = BlockPos.Offset(target, face);
+            if (is_air_block.Check(pos))
+                return true;
+        }
 
-            if (support == null)
+        return false;
+    }
+
+    private static bool IsUnderPlayer(JObject* self, int bx, int by, int bz)
+    {
+        if (by != (int)Math.Floor(pos_y.Get(self) - 0.1))
+            return false;
+
+        double half = entity_width.Get(self) * 0.5;
+
+        double x = pos_x.Get(self);
+        double z = pos_z.Get(self);
+
+        if (x + half <= bx || x - half >= bx + 1)
+            return false;
+
+        if (z + half <= bz || z - half >= bz + 1)
+            return false;
+
+        return true;
+    }
+
+    private static bool FindLookedBlock(double eye_x, double eye_y, double eye_z, float yaw, float pitch,
+        out JObject* block, out JObject* face, out int place_x, out int place_y, out int place_z,
+        out double hit_x, out double hit_y, out double hit_z)
+    {
+        block = null;
+        face = null;
+        place_x = 0;
+        place_y = 0;
+        place_z = 0;
+        hit_x = 0;
+        hit_y = 0;
+        hit_z = 0;
+
+        double yaw_rad = yaw * Math.PI / 180.0;
+        double pitch_rad = pitch * Math.PI / 180.0;
+
+        double dir_x = -Math.Sin(yaw_rad) * Math.Cos(pitch_rad);
+        double dir_y = -Math.Sin(pitch_rad);
+        double dir_z = Math.Cos(yaw_rad) * Math.Cos(pitch_rad);
+
+        int prev_bx = 0;
+        int prev_by = 0;
+        int prev_bz = 0;
+        bool has_prev = false;
+
+        for (double d = 0.05; d <= 4.5; d += 0.05)
+        {
+            int bx = (int)Math.Floor(eye_x + dir_x * d);
+            int by = (int)Math.Floor(eye_y + dir_y * d);
+            int bz = (int)Math.Floor(eye_z + dir_z * d);
+
+            if (has_prev && bx == prev_bx && by == prev_by && bz == prev_bz)
                 continue;
 
-            if (is_air_block.Check(support))
-                continue;
+            JObject* pos = BlockPos.New(bx, by, bz);
 
-            JObject* click_face = EnumFacing.GetOpposite(face);
+            if (pos == null)
+                break;
 
-            if (click_face == null)
-                continue;
-
-            int fx = EnumFacing.GetFrontX(face);
-            int fy = EnumFacing.GetFrontY(face);
-            int fz = EnumFacing.GetFrontZ(face);
-
-            double hit_x = x + 0.5 + fx * 0.5;
-            double hit_y = y + 0.5 + fy * 0.5;
-            double hit_z = z + 0.5 + fz * 0.5;
-
-            if (fy != 0)
+            if (is_air_block.Check(pos))
             {
-                hit_x += (Random.Shared.NextDouble() - 0.5) * 0.5;
-                hit_z += (Random.Shared.NextDouble() - 0.5) * 0.5;
-            }
-            else if (fx != 0)
-            {
-                hit_y += (Random.Shared.NextDouble() - 0.5) * 0.5;
-                hit_z += (Random.Shared.NextDouble() - 0.5) * 0.5;
-            }
-            else
-            {
-                hit_x += (Random.Shared.NextDouble() - 0.5) * 0.5;
-                hit_y += (Random.Shared.NextDouble() - 0.5) * 0.5;
-            }
-
-            double dist_x = hit_x - pos_x.Double;
-            double dist_y = hit_y - (pos_y.Double + eye_height.Float);
-            double dist_z = hit_z - pos_z.Double;
-
-            if (dist_x * dist_x + dist_y * dist_y + dist_z * dist_z > 9.0)
+                prev_bx = bx;
+                prev_by = by;
+                prev_bz = bz;
+                has_prev = true;
                 continue;
+            }
 
-            JObject* hit = Vec3.New(hit_x, hit_y, hit_z);
+            int fx = has_prev ? prev_bx - bx : 0;
+            int fy = has_prev ? prev_by - by : 0;
+            int fz = has_prev ? prev_bz - bz : 0;
 
-            if (hit == null)
-                continue;
+            JObject* look_face = FindFacing(fx, fy, fz);
 
-            SetLook(hit_x, hit_y, hit_z);
+            if (look_face == null || EnumFacing.GetFrontY(look_face) != 0)
+                return false;
 
-            armed_hit = hit;
-            armed_support = support;
-            armed_face = click_face;
-            armed = true;
+            block = pos;
+            face = look_face;
+
+            place_x = bx + fx;
+            place_y = by + fy;
+            place_z = bz + fz;
+
+            hit_x = bx + 0.5 + fx * 0.5;
+            hit_y = by + 0.5 + fy * 0.5;
+            hit_z = bz + 0.5 + fz * 0.5;
 
             return true;
         }
@@ -216,26 +360,28 @@ public sealed unsafe class Scaffold : MezModule
         return false;
     }
 
-    private static void SetLook(double hit_x, double hit_y, double hit_z)
+    private static JObject* FindFacing(int fx, int fy, int fz)
     {
-        double eye_x = pos_x.Double;
-        double eye_y = pos_y.Double + eye_height.Float;
-        double eye_z = pos_z.Double;
+        ref JniEnv env = ref *Jni.env;
 
-        double dx = hit_x - eye_x;
-        double dy = hit_y - eye_y;
-        double dz = hit_z - eye_z;
+        JObjectArray* faces = EnumFacing.Values();
 
-        double horizontal = Math.Sqrt(dx * dx + dz * dz);
+        if (faces == null)
+            return null;
 
-        float yaw = (float)(Math.Atan2(dz, dx) * 180.0 / Math.PI) - 90f;
+        int count = env.GetArrayLength((JArray*)faces);
 
-        if (yaw > 180f) yaw -= 360f;
-        if (yaw < -180f) yaw += 360f;
+        for (int i = 0; i < count; i++)
+        {
+            JObject* face = env.GetObjectArrayElement(faces, i);
 
-        SendQueueHook.applied = false;
-        SendQueueHook.target_yaw = yaw;
-        SendQueueHook.target_pitch = (float)(-Math.Atan2(dy, horizontal) * 180.0 / Math.PI);
-        SendQueueHook.active = true;
+            if (face == null)
+                continue;
+
+            if (EnumFacing.GetFrontX(face) == fx && EnumFacing.GetFrontY(face) == fy && EnumFacing.GetFrontZ(face) == fz)
+                return face;
+        }
+
+        return null;
     }
 }
