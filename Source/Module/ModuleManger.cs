@@ -13,6 +13,7 @@ public static class ModuleManager
         modules.Add(new Config());
         modules.Add(new HitBoxes());
         modules.Add(new Scaffold());
+        modules.Add(new FakeLag());
     }
 
     public static void Tick()
