@@ -157,9 +157,22 @@ public sealed unsafe class Scaffold : MezModule
             Log.Info($"sc og={on_ground.Get(self)} edge={IsOnEdge(self, edge_setting.value)} look={looking} recent={recent} pitch={cur_pitch:F1} pok={pitch_ok} ph={pitch_hold} sf={sneak_forced} snk={is_sneaking.Get(self)} act={active} sp={sneak_phase} mv={now_ms - last_move_time < 250} bk={moving_back} lt={sneak_latched}");
         }
 
+        double dir_len = Math.Sqrt(last_dir_x * last_dir_x + last_dir_z * last_dir_z);
+        bool back_void = false;
+
+        if (dir_len > 0.001)
+        {
+            JObject* front = BlockPos.New(
+                (int)Math.Floor(eye_x + last_dir_x / dir_len * 0.5),
+                (int)Math.Floor(pos_y.Get(self) - 0.1),
+                (int)Math.Floor(eye_z + last_dir_z / dir_len * 0.5));
+
+            back_void = front != null && is_air_block.Check(front);
+        }
+
         bool sneak_base = on_ground.Get(self) && IsOnEdge(self, edge_setting.value) && pitch_hold;
 
-        if (sneak_base && moving_back && (now_ms - last_move_time < 250 || active || sneak_phase || now_ms - last_target_time < 800))
+        if (sneak_base && moving_back && back_void && (now_ms - last_move_time < 250 || active || sneak_phase || now_ms - last_target_time < 800))
             sneak_latched = true;
         else if (!sneak_base)
             sneak_latched = false;
