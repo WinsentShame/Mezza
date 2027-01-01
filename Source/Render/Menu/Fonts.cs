@@ -6,6 +6,7 @@ public static class Fonts
 {
     public static nint main;
     public static nint logo;
+    public static nint ui;
 
     public static void Load()
     {
@@ -32,7 +33,23 @@ public static class Fonts
 
         nint atlas = ImFontAtlas.Create();
         main = AddFont(atlas, data);
+        ui = AddFont(atlas, data);
         logo = AddFont(atlas, data);
+
+        string fonts_dir = Environment.GetFolderPath(Environment.SpecialFolder.Fonts);
+        string[] candidates = new[] { "segoeui.ttf", "arial.ttf", "tahoma.ttf" };
+
+        for (int i = 0; i < candidates.Length; i++)
+        {
+            string path = Path.Combine(fonts_dir, candidates[i]);
+
+            if (!File.Exists(path))
+                continue;
+
+            ui = AddFontDefault(atlas, File.ReadAllBytes(path));
+            break;
+        }
+        ImGui.ImFontAtlasBuildLegacyPreloadAllGlyphRanges(atlas);
         ImGui.RegisterFontAtlas(atlas);
 
         if (main == 0)
@@ -44,5 +61,12 @@ public static class Fonts
         nint buffer = ImGui.MemAlloc((nuint)data.Length);
         Marshal.Copy(data, 0, buffer, data.Length);
         return ImFontAtlas.AddFontFromMemoryTTF(atlas, buffer, data.Length, 0f, 0, ImFontAtlas.GetGlyphRangesCyrillic(atlas));
+    }
+
+    private static nint AddFontDefault(nint atlas, byte[] data)
+    {
+        nint buffer = ImGui.MemAlloc((nuint)data.Length);
+        Marshal.Copy(data, 0, buffer, data.Length);
+        return ImFontAtlas.AddFontFromMemoryTTF(atlas, buffer, data.Length, 0f, 0, ImFontAtlas.GetGlyphRangesDefault(atlas));
     }
 }

@@ -52,4 +52,83 @@ public static unsafe class AxisAlignedBB
         env.SetDoubleField(box, max_y_field, max_y);
         env.SetDoubleField(box, max_z_field, max_z);
     }
+
+    public static double MinX(JObject* box)
+    {
+        if (Jni.env == null || box == null)
+            return 0;
+
+        ref JniEnv env = ref *Jni.env;
+
+        if (!Init(ref env))
+            return 0;
+
+        return env.GetDoubleField(box, min_x_field);
+    }
+
+    public static double MinY(JObject* box)
+    {
+        if (Jni.env == null || box == null)
+            return 0;
+
+        ref JniEnv env = ref *Jni.env;
+
+        if (!Init(ref env))
+            return 0;
+
+        return env.GetDoubleField(box, min_y_field);
+    }
+
+    public static double MinZ(JObject* box)
+    {
+        if (Jni.env == null || box == null)
+            return 0;
+
+        ref JniEnv env = ref *Jni.env;
+
+        if (!Init(ref env))
+            return 0;
+
+        return env.GetDoubleField(box, min_z_field);
+    }
+
+    public static double MaxX(JObject* box)
+    {
+        if (Jni.env == null || box == null)
+            return 0;
+
+        ref JniEnv env = ref *Jni.env;
+
+        if (!Init(ref env))
+            return 0;
+
+        return env.GetDoubleField(box, max_x_field);
+    }
+
+    public static double MaxY(JObject* box)
+    {
+        if (Jni.env == null || box == null)
+            return 0;
+
+        ref JniEnv env = ref *Jni.env;
+
+        if (!Init(ref env))
+            return 0;
+
+        return env.GetDoubleField(box, max_y_field);
+    }
+
+    public static double MaxZ(JObject* box)
+    {
+        if (Jni.env == null || box == null)
+            return 0;
+
+        ref JniEnv env = ref *Jni.env;
+
+        if (!Init(ref env))
+            return 0;
+
+        return env.GetDoubleField(box, max_z_field);
+    }
+
 }

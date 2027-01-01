@@ -69,10 +69,8 @@ public static unsafe class Entry
         ModuleManager.Render(ImGui.GetForegroundDrawList());
 
         if (menu_open)
-        {
             Menu.Draw();
-            ArrayList.ProcessDrag();
-        }
+
 
         if (Fonts.main != 0)
             ImGui.PopFont();

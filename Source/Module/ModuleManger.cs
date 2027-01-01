@@ -14,6 +14,11 @@ public static class ModuleManager
         modules.Add(new HitBoxes());
         modules.Add(new Scaffold());
         modules.Add(new FakeLag());
+        modules.Add(new BackTrack());
+        modules.Add(new JumpReset());
+        modules.Add(new FpsCounter());
+        modules.Add(new NoJumpDelay());
+        modules.Add(new Esp());
     }
 
     public static void Tick()

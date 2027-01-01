@@ -6,37 +6,33 @@ namespace Mezza;
 public sealed class ArrayList : MezModule
 {
     private const float padding = 6f;
-    private const float margin = 8f;
 
     private static readonly List<MezModule> sorted = new();
-    private static Vector2 position;
-    private static bool positioned;
-    private static bool dragging;
-    private static Vector2 drag_offset;
-    private static Vector2 list_min;
-    private static Vector2 list_max;
-    private static float last_width;
 
     public readonly CheckboxSetting enabled_setting;
     public readonly TrackbarSetting font_size_setting;
     public readonly TrackbarSetting opacity_setting;
+    public readonly TrackbarSetting x_setting;
+    public readonly TrackbarSetting y_setting;
 
     public ArrayList() : base("ArrayList", ModuleCategory.visuals)
     {
         enabled_setting = new CheckboxSetting("Enabled", true);
         font_size_setting = new TrackbarSetting("Font Size", 15f, 8f, 30f, "0");
         opacity_setting = new TrackbarSetting("Opacity", 100f, 1f, 100f, "0");
+        x_setting = new TrackbarSetting("X", 99f, 0f, 100f, "0");
+        y_setting = new TrackbarSetting("Y", 1f, 0f, 100f, "0");
 
         AddSetting(enabled_setting);
         AddSetting(font_size_setting);
         AddSetting(opacity_setting);
-
+        AddSetting(x_setting);
+        AddSetting(y_setting);
     }
 
     public override void OnRender(nint draw)
     {
         sorted.Clear();
-
 
         for (int i = 0; i < ModuleManager.modules.Count; i++)
         {
@@ -49,10 +45,7 @@ public sealed class ArrayList : MezModule
         }
 
         if (sorted.Count == 0)
-        {
-            list_min = list_max = position;
             return;
-        }
 
         float font_size = font_size_setting.value;
 
@@ -78,18 +71,20 @@ public sealed class ArrayList : MezModule
         float row_height = font_size + 5f;
         float height = sorted.Count * row_height;
 
-        if (!positioned)
-        {
-            Vector2 center = ImGuiViewport.GetCenter(ImGui.GetMainViewport());
-            position = new Vector2(center.X * 2f - width - margin, margin);
-            positioned = true;
-        }
-        else if (last_width > 0f && last_width != width)
-        {
-            position.X += last_width - width;
-        }
+        Vector2 center = ImGuiViewport.GetCenter(ImGui.GetMainViewport());
+        float screen_w = center.X * 2f;
+        float screen_h = center.Y * 2f;
 
-        last_width = width;
+        float px = screen_w * (x_setting.value / 100f);
+        float py = screen_h * (y_setting.value / 100f);
+
+        if (px + width > screen_w)
+            px = screen_w - width;
+
+        if (py + height > screen_h)
+            py = screen_h - height;
+
+        Vector2 position = new Vector2(px, py);
 
         ImGui.SetNextWindowPos(position, ImGuiCond.Always);
         ImGui.SetNextWindowSize(new Vector2(width, height), ImGuiCond.Always);
@@ -112,12 +107,12 @@ public sealed class ArrayList : MezModule
             {
                 string name = sorted[i].name;
                 Vector2 size = ImGui.CalcTextSize(name, false, 0f);
-                float y = position.Y + i * row_height;
+                float row_y = position.Y + i * row_height;
                 float row_width = size.X + padding * 2f;
-                float x = position.X + width - row_width;
+                float row_x = position.X + width - row_width;
 
-                ImGui.AddRectFilled(list_draw, new Vector2(x, y), new Vector2(x + row_width, y + row_height - 2f), row_color, 2f);
-                ImGui.AddText(list_draw, new Vector2(x + padding, y + (row_height - 2f - size.Y) * 0.5f + 1f), text_color, name);
+                ImGui.AddRectFilled(list_draw, new Vector2(row_x, row_y), new Vector2(row_x + row_width, row_y + row_height - 2f), row_color, 2f);
+                ImGui.AddText(list_draw, new Vector2(row_x + padding, row_y + (row_height - 2f - size.Y) * 0.5f + 1f), text_color, name);
             }
         }
 
@@ -128,38 +123,5 @@ public sealed class ArrayList : MezModule
 
         if (pushed)
             ImGui.PopFont();
-
-        list_min = position;
-        list_max = new Vector2(position.X + width, position.Y + height);
-    }
-
-    public static void ProcessDrag()
-    {
-        if (!positioned)
-            return;
-
-        Vector2 mouse = ImGui.GetMousePos();
-        bool down = ImGui.IsMouseDown(ImGuiMouseButton.Left);
-
-        if (!dragging)
-        {
-            if (!ImGui.IsMouseClicked(ImGuiMouseButton.Left))
-                return;
-
-            if (mouse.X < list_min.X || mouse.X > list_max.X || mouse.Y < list_min.Y || mouse.Y > list_max.Y)
-                return;
-
-            dragging = true;
-            drag_offset = mouse - position;
-            return;
-        }
-
-        if (!down)
-        {
-            dragging = false;
-            return;
-        }
-
-        position = mouse - drag_offset;
     }
 }
