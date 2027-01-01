@@ -1,5 +1,5 @@
 ﻿using Mezza.Entity;
-using Mezza.GameSettings;
+using Mezza.KeyBinding;
 using Mezza.Minecraft;
 using Mezza.Util;
 using Mezza.World;

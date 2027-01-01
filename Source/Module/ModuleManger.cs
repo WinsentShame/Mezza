@@ -19,6 +19,7 @@ public static class ModuleManager
         modules.Add(new FpsCounter());
         modules.Add(new NoJumpDelay());
         modules.Add(new Esp());
+        modules.Add(new HitSelect());
     }
 
     public static void Tick()

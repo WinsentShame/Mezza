@@ -1,11 +1,11 @@
-﻿using System.Diagnostics;
-using Mezza.Entity;
+﻿using Mezza.Entity;
 using Mezza.EntityPlayer;
-using Mezza.GameSettings;
 using Mezza.Item;
+using Mezza.KeyBinding;
 using Mezza.Minecraft;
 using Mezza.Util;
 using Mezza.World;
+using System.Diagnostics;
 
 namespace Mezza;
 

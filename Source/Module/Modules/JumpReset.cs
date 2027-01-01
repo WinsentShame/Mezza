@@ -1,5 +1,6 @@
 ﻿using Mezza.Entity;
 using Mezza.EntityLivingBase;
+using Mezza.KeyBinding;
 using Mezza.Minecraft;
 using Mezza.Util;
 
@@ -13,7 +14,7 @@ public sealed unsafe class JumpReset : MezModule
     private static readonly IsInWater is_in_water = new IsInWater();
     private static readonly ObjectMouseOver object_mouse_over = new ObjectMouseOver();
     private static readonly MotionY motion_y = new MotionY();
-    private static readonly Jump jump = new Jump();
+    private static readonly KeyBindJumpPressed key_bind_jump_pressed = new KeyBindJumpPressed();
 
     public readonly CheckboxSetting enabled_setting;
     public readonly TrackbarSetting chance_setting;
@@ -23,6 +24,8 @@ public sealed unsafe class JumpReset : MezModule
 
     private static int prev_hurt;
     private static long delayed_jump_at;
+    private static bool jump_forced;
+    private static long jump_until;
 
     public JumpReset() : base("JumpReset", ModuleCategory.combat)
     {
@@ -41,22 +44,29 @@ public sealed unsafe class JumpReset : MezModule
 
     public override void OnTick()
     {
+        if (Jni.env == null)
+            return;
+
+        long now = Environment.TickCount64;
+
+        if (jump_forced && now >= jump_until)
+            ReleaseJump();
+
         if (!enabled_setting.value)
         {
+            ReleaseJump();
             prev_hurt = 0;
             delayed_jump_at = 0;
             return;
         }
 
-        if (Jni.env == null)
-            return;
-
         JObject* self = the_player.Current;
 
         if (self == null)
+        {
+            ReleaseJump();
             return;
-
-        long now = Environment.TickCount64;
+        }
 
         int hurt = hurt_resistant_time.Get(self);
         bool fresh = hurt > prev_hurt;
@@ -69,7 +79,7 @@ public sealed unsafe class JumpReset : MezModule
         {
             delayed_jump_at = 0;
             Log.Info("jr delayed jump");
-            ForceJump(self);
+            ForceJump(now);
         }
 
         if (!fresh)
@@ -118,12 +128,28 @@ public sealed unsafe class JumpReset : MezModule
             return;
         }
 
-        ForceJump(self);
+        ForceJump(now);
     }
 
-    private static void ForceJump(JObject* self)
+    private static void ForceJump(long now)
     {
-        jump.Call(self);
+        if (!jump_forced)
+        {
+            jump_forced = true;
+            key_bind_jump_pressed.SetBoolean(true);
+        }
+
+        jump_until = now + 50;
+
         Log.Info("jr jump");
+    }
+
+    private static void ReleaseJump()
+    {
+        if (!jump_forced)
+            return;
+
+        jump_forced = false;
+        key_bind_jump_pressed.SetBoolean(false);
     }
 }
