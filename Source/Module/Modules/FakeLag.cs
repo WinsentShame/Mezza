@@ -1,5 +1,7 @@
-﻿using Mezza.Network;
+﻿using Mezza.GameSettings;
+using Mezza.KeyBinding;
 using Mezza.Netty;
+using Mezza.Network;
 using Mezza.Util;
 
 namespace Mezza;
@@ -7,6 +9,7 @@ namespace Mezza;
 public sealed unsafe class FakeLag : MezModule
 {
     private static readonly TheChannel the_channel = new TheChannel();
+    private static readonly KeyBindAttackPressed key_bind_attack_pressed = new KeyBindAttackPressed();
 
     public readonly CheckboxSetting enabled_setting;
     public readonly DropdownSetting mode_setting;
@@ -15,6 +18,8 @@ public sealed unsafe class FakeLag : MezModule
 
     private static long applied_delay = -1;
     private static long last_log;
+    private static long bypass_until;
+    private static bool prev_attack;
 
     public FakeLag() : base("FakeLag", ModuleCategory.misc)
     {
@@ -44,13 +49,20 @@ public sealed unsafe class FakeLag : MezModule
         if (now_ms - last_log > 500)
         {
             last_log = now_ms;
-            Log.Info($"fl ch={channel != null} has={NettyTraffic.Has(channel)} delay={delay_setting.value}");
+            Log.Info($"fl ch={channel != null} has={NettyTraffic.Has(channel)} delay={delay_setting.value} bypass={now_ms < bypass_until}");
         }
 
         if (channel == null)
             return;
 
-        long delay = (long)delay_setting.value;
+        bool attack = key_bind_attack_pressed.Boolean;
+
+        if (attack && !prev_attack)
+            bypass_until = now_ms + 150;
+
+        prev_attack = attack;
+
+        long delay = now_ms < bypass_until ? 0 : (long)delay_setting.value;
 
         if (delay <= 0)
         {
@@ -81,5 +93,7 @@ public sealed unsafe class FakeLag : MezModule
             NettyTraffic.Apply(channel, 0);
 
         applied_delay = -1;
+        bypass_until = 0;
+        prev_attack = false;
     }
 }

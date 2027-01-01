@@ -1,6 +1,4 @@
-﻿using Mezza.Util;
-
-namespace Mezza.Netty;
+﻿namespace Mezza.Netty;
 
 public static unsafe class NettyTraffic
 {
